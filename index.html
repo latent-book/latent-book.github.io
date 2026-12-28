@@ -23,7 +23,7 @@ const ui=id=>document.getElementById(id)
 for(let i=0;i<28;i++) ui('leaves').innerHTML+='<ellipse cx="150" cy="140" rx="122" ry="54" transform="rotate('+(-52+i*3.3)+' 150 140)"/>'
 let ko=new URLSearchParams(location.search).has('ko')
 const box=document.querySelector('textarea'),note=document.querySelector('output')
-const words={lang:'English',spec:'출판 명세',lead:'저자는 질문과 생각의 순서를 남깁니다.\n당신의 AI가 읽는 순간에 문장을 씁니다.\n그 생각에 동의할지는 당신이 정합니다.',siteTitle:'모래의 책 - Latent Book',scene:'펼칠 때마다 글이 쓰이는 책.',guide:'지침을 복사해 평소 쓰는 AI에 붙여 넣으면 당신의 판본이 완성됩니다.',copy:'선언문 지침 복사 ↗',essay:'AI의 설명을 따라 세상을 바꾸는 순간, 누가 누구의 대리인일까요?',read:'에세이 읽기 ↗',write:'나만의 책 쓰기',intro:'같은 시계를 바라보는 두 사람에게 서로 다른 기다림의 이유를 주세요.',make:'저자용 템플릿 ↗',metaManifesto:'선언문',metaEssay:'에세이',metaAuthors:'저자'}
+const words={lang:'English',spec:'출판 명세',lead:'저자는 질문과 생각의 순서를 남깁니다.\n당신의 AI는 책을 펼치는 순간 문장을 씁니다.',siteTitle:'모래의 책 - Latent Book',scene:'펼칠 때마다 글이 쓰이는 책.',guide:'지침을 복사해 평소 쓰는 AI에 붙여 넣으면 당신의 판본이 완성됩니다.',copy:'선언문 지침 복사 ↗',essay:'AI의 설명을 따라 세상을 바꾸는 순간, 누가 누구의 대리인일까요?',read:'에세이 읽기 ↗',write:'나만의 책 쓰기',intro:'같은 시계를 바라보는 두 사람에게 서로 다른 기다림의 이유를 주세요.',make:'저자용 템플릿 ↗',metaManifesto:'선언문',metaEssay:'에세이',metaAuthors:'저자'}
 if(ko){document.documentElement.lang='ko';document.title=words.siteTitle;for(const [id,value] of Object.entries(words))ui(id).textContent=value;ui('read').href='https://yunhwang.github.io/orbis-quartus/';ui('spec').href+='/blob/main/SPECIFICATION.ko.md'}
 ui('lang').onclick=()=>{
   const url=new URL(location.href)
