@@ -1,0 +1,27 @@
+name: Validate Latent Book
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: latent-book/manifesto
+          ref: v0.3.0
+          path: manifesto
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the embedded manifesto
+        working-directory: site
+        run: |
+          python sync.py
+          git diff --exit-code -- index.html
